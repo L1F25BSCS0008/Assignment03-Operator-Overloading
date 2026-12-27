@@ -28,7 +28,7 @@ public:
 
 };
 
-// Constructor
+
 Volume::Volume(int level) {
 
     if (level < 0)
@@ -40,7 +40,7 @@ Volume::Volume(int level) {
 
 }
 
-// Prefix increment
+
 Volume& Volume::operator++() {
 
     if (level < 10)
@@ -51,7 +51,7 @@ Volume& Volume::operator++() {
     return *this;
 }
 
-// Postfix increment
+
 Volume Volume::operator++(int) {
 
     Volume temp = *this;
@@ -61,7 +61,7 @@ Volume Volume::operator++(int) {
     return temp;
 }
 
-// Prefix decrement
+
 Volume& Volume::operator--() {
 
     if (level > 0)
@@ -72,7 +72,7 @@ Volume& Volume::operator--() {
     return *this;
 }
 
-// Postfix decrement
+
 Volume Volume::operator--(int) {
 
     Volume temp = *this;
@@ -82,7 +82,7 @@ Volume Volume::operator--(int) {
     return temp;
 }
 
-// Friend insertion operator
+
 ostream& operator<<(ostream &out, const Volume &v) {
 
     if (v.level == 0)
