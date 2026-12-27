@@ -29,33 +29,32 @@ public:
 
 };
 
-// Constructor
 Player::Player(string name, int runs) {
     this->name = name;
     this->runs = runs;
 }
 
-// Equality operator
+
 bool Player::operator==(const Player &p) const {
     return runs == p.runs;
 }
 
-// Not equal operator
+
 bool Player::operator!=(const Player &p) const {
     return !(*this == p);
 }
 
-// Less than operator
+
 bool Player::operator<(const Player &p) const {
     return runs < p.runs;
 }
 
-// Greater than operator
+
 bool Player::operator>(const Player &p) const {
     return runs > p.runs;
 }
 
-// Friend insertion operator
+
 ostream& operator<<(ostream &out, const Player &p) {
     out << p.name << " (" << p.runs << " runs)";
     return out;
