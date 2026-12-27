@@ -1,4 +1,5 @@
-
+// Error: C2804 - binary operator '<<' has too many parameters
+// Reason: The operator<< is defined as a non-member function and is not declared as a friend, so it cannot access the private members of class Data.
 #include <iostream>
 #include <fstream>
 using namespace std;
@@ -22,13 +23,11 @@ public:
     friend istream& operator>>(istream &in, Data &d);
 };
 
-// fix()
 void Data::fix() {
     gb = gb + mb / 1024;
     mb = mb % 1024;
 }
 
-// Constructor
 Data::Data(int gb, int mb) {
     this->gb = gb;
     this->mb = mb;
@@ -36,12 +35,12 @@ Data::Data(int gb, int mb) {
     fix();
 }
 
-// Addition operator
+
 Data Data::operator+(const Data &d) const {
     return Data(gb + d.gb, mb + d.mb);
 }
 
-// Greater than operator
+
 bool Data::operator>(const Data &d) const {
     int thisTotal = gb * 1024 + mb;
     int otherTotal = d.gb * 1024 + d.mb;
@@ -49,14 +48,14 @@ bool Data::operator>(const Data &d) const {
     return thisTotal > otherTotal;
 }
 
-// Output operator
+
 ostream& operator<<(ostream &out, const Data &d) {
     out << d.gb << " GB " << d.mb << " MB";
 
     return out;
 }
 
-// Input operator
+
 istream& operator>>(istream &in, Data &d) {
     in >> d.gb >> d.mb;
 
